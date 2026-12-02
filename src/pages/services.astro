@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+
+import bathroomFaucetImg from '../assets/images/bathroom-faucet.jpg';
+import sinkDrainImg from '../assets/images/sink-drain.jpg';
+import bathroomFixturesImg from '../assets/images/bathroom-fixtures.jpg';
+import bathroomRenovationImg from '../assets/images/bathroom-renovation.jpg';
+import commercialPipingImg from '../assets/images/commercial-piping.jpg';
+import copperValveImg from '../assets/images/copper-valve.jpg';
+import bathroomModernImg from '../assets/images/bathroom-modern.jpg';
+import kitchenSinkImg from '../assets/images/kitchen-sink.jpg';
+import showerPressureImg from '../assets/images/shower-pressure.jpg';
+import plumbingToolsImg from '../assets/images/plumbing-tools.jpg';
+
+const services = [
+  {
+    id: 'leak-detection',
+    title: 'Leak Detection & Repairs',
+    description:
+      'Help identify and repair leaking pipes, taps, fittings and other plumbing components.',
+    details:
+      'From persistent drips under a vanity to concealed moisture near supply lines, we locate the source carefully and carry out clean, lasting repairs.',
+    image: bathroomFaucetImg,
+    alt: 'Dripping bathroom faucet showing where water leaks occur at the aerator',
+  },
+  {
+    id: 'blocked-drains',
+    title: 'Blocked Drains',
+    description:
+      'Drain clearing and troubleshooting for blocked sinks, showers, toilets and drainage systems.',
+    details:
+      'Whether water is draining slowly or backing up completely, we clear blockages and inspect the drain run so flow returns to normal.',
+    image: sinkDrainImg,
+    alt: 'Clean water flowing freely into a stainless steel kitchen sink drain',
+  },
+  {
+    id: 'toilet-repairs',
+    title: 'Toilet Repairs & Installation',
+    description:
+      'Toilet repairs, replacement, installation and troubleshooting.',
+    details:
+      'We service running cisterns, faulty flush valves, worn seals and loose connections, as well as full residential and commercial toilet replacements.',
+    image: bathroomFixturesImg,
+    alt: 'Residential ceramic toilet and pedestal basin with neat plumbing connections',
+  },
+  {
+    id: 'tap-fixture-installation',
+    title: 'Tap & Fixture Installation',
+    description:
+      'Installation and replacement of taps, faucets, shower fixtures, sinks and related plumbing fittings.',
+    details:
+      'Cleanly installed taps, mixers, showerheads and vanity basins tested for smooth operation and watertight seals.',
+    image: bathroomRenovationImg,
+    alt: 'Wall-mounted chrome mixer tap over a contemporary ceramic basin',
+  },
+  {
+    id: 'hot-water',
+    title: 'Hot Water Systems',
+    description:
+      'Hot water system troubleshooting, installation, replacement and related plumbing work.',
+    details:
+      'We inspect inconsistent temperatures, pressure relief valves, pipework and replacement units for reliable hot water across the property.',
+    image: commercialPipingImg,
+    alt: 'Copper hot water supply lines, brass valves and pressure gauges',
+  },
+  {
+    id: 'pipe-repairs',
+    title: 'Pipe Repairs & Replacements',
+    description:
+      'Repairs and replacement of damaged or leaking pipes and plumbing connections.',
+    details:
+      'Replacing corroded sections, faulty isolation valves and worn joints using dependable copper and approved piping materials.',
+    image: copperValveImg,
+    alt: 'Copper water pipe connected with a brass stopcock valve',
+  },
+  {
+    id: 'bathroom-plumbing',
+    title: 'Bathroom Plumbing',
+    description:
+      'Bathroom plumbing repairs, upgrades, fixture installation and renovation-related plumbing.',
+    details:
+      'Coordinated rough-ins, waste positioning, shower fittings and final fixture installations for both refreshes and full renovations.',
+    image: bathroomModernImg,
+    alt: 'Modern bathroom with freestanding tub, glass shower and basin vanity',
+  },
+  {
+    id: 'kitchen-plumbing',
+    title: 'Kitchen Plumbing',
+    description:
+      'Kitchen sink, tap, drainage and appliance plumbing connections.',
+    details:
+      'Practical plumbing for new sinks, pull-out mixers, dishwasher connections, traps and under-bench supply valves.',
+    image: kitchenSinkImg,
+    alt: 'Bright residential kitchen with stainless sink and modern tap',
+  },
+  {
+    id: 'water-pressure',
+    title: 'Water Pressure Problems',
+    description:
+      'Investigating and addressing low or inconsistent water pressure.',
+    details:
+      'Checking isolation valves, pressure-limiting valves, blocked aerators and pipe restrictions to restore steady water delivery.',
+    image: showerPressureImg,
+    alt: 'Chrome shower head delivering even water flow against tiled wall',
+  },
+  {
+    id: 'general-maintenance',
+    title: 'General Plumbing Maintenance',
+    description:
+      'Routine plumbing repairs, maintenance and improvements.',
+    details:
+      'Ongoing checks for homes, rental properties and commercial buildings to address small issues before they become disruptive.',
+    image: plumbingToolsImg,
+    alt: 'Pipe wrenches, copper tube cutter and PTFE tape laid out for maintenance',
+  },
+];
+---
+
+<MainLayout
+  title="Plumbing Services | Northshore Plumbing"
+  description="Explore Northshore Plumbing services including leak detection, blocked drains, toilets, taps and fixtures, hot water systems, pipe repairs, bathrooms, kitchens and maintenance."
+  canonicalPath="/services"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Our Services</span>
+      <h1 class="page-header__title">Dependable plumbing repairs, installations and maintenance.</h1>
+      <p class="page-header__desc">
+        We work across residential homes and commercial properties—keeping things practical, tidy and straightforward from initial enquiry through to completion.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display: grid; gap: 3rem;">
+      {
+        services.map((service, index) => (
+          <article
+            id={service.id}
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center; padding-bottom: 3rem; border-bottom: 1px solid #E8EBE9;"
+          >
+            <div style={index % 2 === 1 ? 'order: 2;' : ''}>
+              <div style="border-radius: 6px; overflow: hidden; border: 1px solid #E8EBE9; background: #F6F4EF;">
+                <Image
+                  src={service.image}
+                  alt={service.alt}
+                  widths={[480, 760]}
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover;"
+                />
+              </div>
+            </div>
+            <div>
+              <span class="eyebrow">Service {String(index + 1).padStart(2, '0')}</span>
+              <h2 style="font-size: 1.55rem; margin-bottom: 0.75rem;">{service.title}</h2>
+              <p style="font-size: 1.05rem; color: #202829; margin-bottom: 0.75rem;">
+                {service.description}
+              </p>
+              <p style="color: #687475; margin-bottom: 1.35rem;">{service.details}</p>
+              <div class="btn-group">
+                <a href="/contact#service-request" class="btn btn--primary">Request This Service</a>
+                <a href="/prepare-for-service" class="service-link">Share pre-visit details &rarr;</a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--cream" style="padding-top: 0;">
+    <div class="container" style="padding-top: 3rem;">
+      <div class="previsit-band" style="background-color: #FFFFFF;">
+        <div class="previsit-band__copy">
+          <h2>Not sure exactly which service you need?</h2>
+          <p>
+            You don't need to know technical plumbing terms. Tell us what you've noticed using our pre-visit preparation form, and we'll take it from there.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a href="/prepare-for-service" class="btn btn--copper">Prepare for Your Visit</a>
+          <a href="/contact" class="btn btn--secondary">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

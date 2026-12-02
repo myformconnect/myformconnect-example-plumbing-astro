@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+
+import plumbingToolsImg from '../assets/images/plumbing-tools.jpg';
+import introInspectionImg from '../assets/images/intro-inspection.jpg';
+
+const pillars = [
+  {
+    title: 'Customer-focused service',
+    body: 'We listen to what you are noticing and explain your options in plain language without technical jargon.',
+  },
+  {
+    title: 'Quality workmanship',
+    body: 'Every joint, valve and fixture installation is completed methodically and tested before we finish.',
+  },
+  {
+    title: 'Clear communication',
+    body: 'From your initial enquiry to arriving on site, we keep scheduling and next steps straightforward.',
+  },
+  {
+    title: 'Practical solutions',
+    body: 'We focus on resolving the root cause cleanly rather than recommending unnecessary work.',
+  },
+  {
+    title: "Respect for the customer's property",
+    body: 'We use protective drop cloths, keep work areas orderly and leave your kitchen, bathroom or utility room clean.',
+  },
+  {
+    title: 'Reliable service',
+    body: 'By understanding the issue and site access in advance, we arrive prepared with the tools and materials the job calls for.',
+  },
+];
+---
+
+<MainLayout
+  title="About Northshore Plumbing | Practical solutions. Reliable workmanship."
+  description="Learn about Northshore Plumbing—a residential and commercial plumbing service focused on clear communication, clean workmanship and practical solutions."
+  canonicalPath="/about"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">About Northshore Plumbing</span>
+      <h1 class="page-header__title">Practical solutions. Reliable workmanship.</h1>
+      <p class="page-header__desc">
+        Northshore Plumbing is a residential and commercial plumbing service built around straightforward communication, tidy work practices and dependable repairs and installations.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container editorial-split">
+      <div>
+        <span class="eyebrow">Our Approach</span>
+        <h2 class="editorial-split__title">Good plumbing. No unnecessary hassle.</h2>
+        <p style="color: #687475;">
+          When a pipe leaks, a drain blocks or a hot water system stops working properly, most people want two things: a clear explanation of what is going on and someone who arrives prepared to sort it out neatly.
+        </p>
+        <p style="color: #687475;">
+          Northshore Plumbing handles residential and commercial plumbing work across repairs, drainage, fixture installations, pipework and routine maintenance. Before visiting, we review the details you share so we can bring relevant fittings, tools and access equipment from the start.
+        </p>
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a href="/contact#service-request" class="btn btn--primary">Request Service</a>
+          <a href="/prepare-for-service" class="btn btn--secondary">Prepare for Your Visit</a>
+        </div>
+      </div>
+
+      <div class="editorial-split__media">
+        <Image
+          src={plumbingToolsImg}
+          alt="Pipe wrenches, copper cutter and thread seal tape prepared for plumbing service work"
+          widths={[520, 860]}
+          sizes="(max-width: 880px) 100vw, 48vw"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream section--bordered">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">What Guides Our Work</span>
+          <h2 class="section-header__title">Built around six practical commitments</h2>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem;">
+        {
+          pillars.map((item) => (
+            <div style="background: #FFFFFF; border: 1px solid #E8EBE9; border-radius: 6px; padding: 1.5rem;">
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">{item.title}</h3>
+              <p style="color: #687475; margin: 0; font-size: 0.95rem;">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container editorial-split">
+      <div class="editorial-split__media">
+        <Image
+          src={introInspectionImg}
+          alt="Plumber inspecting copper water supply pipes and pressure gauge"
+          widths={[520, 860]}
+          sizes="(max-width: 880px) 100vw, 46vw"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <span class="eyebrow">Prepared Visits</span>
+        <h2 class="editorial-split__title">Better preparation means smoother visits.</h2>
+        <p style="color: #687475;">
+          Many plumbing issues have visible clues—like where a leak is dripping, whether water pressure dropped across the whole property, or how easy it is to reach a pipe under a cabinet.
+        </p>
+        <p style="color: #687475;">
+          That is why we offer a dedicated pre-visit service preparation page where homeowners, tenants and property managers can share observations and optional photos before we arrive.
+        </p>
+        <a href="/prepare-for-service" class="btn btn--copper" style="margin-top: 0.75rem;">
+          Go to Prepare for Your Visit
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

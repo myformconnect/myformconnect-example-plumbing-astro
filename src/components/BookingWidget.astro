@@ -1,0 +1,86 @@
+---
+import FormAttribution from './FormAttribution.astro';
+---
+
+<button
+  type="button"
+  class="booking-bubble"
+  data-booking-popup
+  aria-haspopup="dialog"
+  aria-controls="booking-popup-overlay"
+>
+  <span class="booking-bubble__dot" aria-hidden="true"></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+    <line x1="16" y1="2" x2="16" y2="6"></line>
+    <line x1="8" y1="2" x2="8" y2="6"></line>
+    <line x1="3" y1="10" x2="21" y2="10"></line>
+  </svg>
+  <span>Book Consultation</span>
+</button>
+
+<div
+  id="booking-popup-overlay"
+  class="mfc-booking-popup"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="booking-popup-title"
+  aria-hidden="true"
+  hidden
+>
+  <div class="mfc-booking-popup-backdrop" data-booking-popup-close></div>
+
+  <div class="mfc-booking-popup-panel booking-popup-panel">
+    <button
+      type="button"
+      class="mfc-booking-popup-close"
+      data-booking-popup-close
+      aria-label="Close booking window"
+    >
+      &times;
+    </button>
+
+    <div class="booking-popup-layout">
+      <div class="booking-popup-info">
+        <div>
+          <span class="eyebrow">30-Minute Consultation</span>
+          <h2 id="booking-popup-title" class="booking-popup-info__title">
+            Plumbing Service Consultation
+          </h2>
+          <p class="booking-popup-info__desc">
+            Discuss your plumbing issue, repair requirements, installations, property details and any relevant information before arranging the service.
+          </p>
+
+          <ul class="booking-popup-info__list">
+            <li>Pick a date and time that suits your schedule</li>
+            <li>Talk through symptoms, fixtures and property access</li>
+            <li>Get clear next steps before an on-site visit</li>
+          </ul>
+        </div>
+
+        <div class="booking-popup-info__foot">
+          Want to attach photos or detailed notes instead?{' '}
+          <a href="/prepare-for-service">Prepare for Your Visit &rarr;</a>
+        </div>
+      </div>
+
+      <div class="booking-popup-widget-col">
+        <div
+          data-booking-widget
+          data-form-uuid="27109f72-6360-46b1-a4ee-675214642b21"
+          data-api-base="https://myformcapture.com"
+          data-submit-url="https://myformcapture.com/f/27109f72-6360-46b1-a4ee-675214642b21"
+          data-slots-url="https://myformcapture.com/f/27109f72-6360-46b1-a4ee-675214642b21/slots"
+          data-meeting-title="Plumbing Service Consultation"
+          data-meeting-description="Discuss your plumbing issue, repair requirements, installations, property details and any relevant information before arranging the service."
+          data-meeting-duration="30"
+          data-branding-name="Northshore Plumbing"
+          data-branding-url="https://northshoreplumbing.example"
+        ></div>
+        <FormAttribution className="booking-popup-attribution" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://myformconnect.io/booking-widget.js" defer></script>

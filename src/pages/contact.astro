@@ -1,0 +1,251 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import FormAttribution from '../components/FormAttribution.astro';
+---
+
+<MainLayout
+  title="Contact & Service Requests | Northshore Plumbing"
+  description="Contact Northshore Plumbing to request plumbing repairs, installations, maintenance or ask a question about residential and commercial plumbing."
+  canonicalPath="/contact"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Contact Northshore Plumbing</span>
+      <h1 class="page-header__title">Let's get your plumbing sorted.</h1>
+      <p class="page-header__desc">
+        Tell us what you need help with. Whether it's a repair, installation, maintenance or an unexpected plumbing issue, we'll review your details and help you arrange the next step.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="service-request">
+    <div class="container contact-layout">
+      <div class="form-panel">
+        <span class="eyebrow">Service &amp; Enquiry Form</span>
+        <h2 style="font-size: 1.55rem; margin-bottom: 0.45rem;">Request Plumbing Service</h2>
+        <p style="color: #687475; margin-bottom: 1.5rem;">
+          Share your contact details, property type and what you need help with—whether it's a quick question or a visit request.
+        </p>
+
+        <form
+          id="service-request-form"
+          action="https://myformcapture.com/f/7eac864e-d703-48e1-b62f-97bf7521351c"
+          method="POST"
+        >
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="sr-name">
+                Full Name <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="sr-name"
+                name="full_name"
+                type="text"
+                class="form-input"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sr-email">
+                Email Address <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="sr-email"
+                name="email"
+                type="email"
+                class="form-input"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sr-phone">
+                Phone Number <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="sr-phone"
+                name="phone"
+                type="tel"
+                class="form-input"
+                autocomplete="tel"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sr-property">
+                Property Type <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <select id="sr-property" name="property_type" class="form-select" required>
+                <option value="">Select property type</option>
+                <option value="House">House</option>
+                <option value="Apartment / Unit">Apartment / Unit</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="Commercial property">Commercial property</option>
+                <option value="Office">Office</option>
+                <option value="Other">Other</option>
+                <option value="Not sure">Not sure</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sr-service">
+                Plumbing Service Required <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <select id="sr-service" name="service_required" class="form-select" required>
+                <option value="">Select a service or enquiry</option>
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Leak Repair">Leak Repair</option>
+                <option value="Blocked Drain">Blocked Drain</option>
+                <option value="Toilet Repair">Toilet Repair</option>
+                <option value="Tap / Faucet Repair">Tap / Faucet Repair</option>
+                <option value="Fixture Installation">Fixture Installation</option>
+                <option value="Hot Water System">Hot Water System</option>
+                <option value="Pipe Repair">Pipe Repair</option>
+                <option value="Bathroom Plumbing">Bathroom Plumbing</option>
+                <option value="Kitchen Plumbing">Kitchen Plumbing</option>
+                <option value="Water Pressure Problem">Water Pressure Problem</option>
+                <option value="General Plumbing">General Plumbing</option>
+                <option value="Emergency Plumbing">Emergency Plumbing</option>
+                <option value="Other">Other</option>
+                <option value="Not sure">Not sure</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="sr-date">Preferred Date (optional)</label>
+              <input id="sr-date" name="preferred_date" type="date" class="form-input" />
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="form-label" for="sr-address">
+                Service Address <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="sr-address"
+                name="service_address"
+                type="text"
+                class="form-input"
+                autocomplete="street-address"
+                placeholder="Street address and suburb"
+                required
+              />
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="form-label" for="sr-description">
+                How Can We Help? / Plumbing Issue <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="sr-description"
+                name="issue_description"
+                class="form-textarea"
+                placeholder="Tell us what is happening, where in the property it is located, or ask a question about your plumbing needs."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="form-label" for="sr-additional">Additional Information (optional)</label>
+              <textarea
+                id="sr-additional"
+                name="additional_information"
+                class="form-textarea"
+                style="min-height: 84px;"
+                placeholder="Access notes, parking details or preferred contact times."
+              ></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <button type="submit" class="btn btn--primary">Send Plumbing Request</button>
+          </div>
+
+          <div class="form-status" data-form-status hidden aria-live="polite"></div>
+          <FormAttribution />
+        </form>
+      </div>
+
+      <aside class="contact-sidebar" aria-label="Contact information and pre-visit guide">
+        <div class="info-block">
+          <h3>Contact Details</h3>
+          <ul class="info-list">
+            <li>
+              <strong>Phone</strong>
+              <span>(555) 014-8920</span>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <span>hello@northshoreplumbing.example</span>
+            </li>
+            <li>
+              <strong>Service Type</strong>
+              <span>Residential &amp; Commercial</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Service Area</h3>
+          <p style="color: #687475; margin: 0; font-size: 0.95rem;">
+            Northshore residential suburbs, coastal precincts and local commercial districts. Contact us if you are just outside the area and we will let you know if we can assist.
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h3>Business Hours</h3>
+          <ul class="info-list">
+            <li>
+              <strong>Monday – Friday</strong>
+              <span>7:30 am – 5:30 pm</span>
+            </li>
+            <li>
+              <strong>Saturday</strong>
+              <span>8:00 am – 1:00 pm</span>
+            </li>
+            <li>
+              <strong>Sunday</strong>
+              <span>By prior arrangement</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-block" style="background-color: #FFFFFF;">
+          <h3>Prefer to pick a call time?</h3>
+          <p style="color: #687475; margin: 0 0 1rem; font-size: 0.9375rem;">
+            Schedule a 30-minute plumbing service consultation directly using our booking calendar.
+          </p>
+          <button type="button" class="btn btn--secondary" data-booking-popup style="width: 100%;">
+            Book Consultation
+          </button>
+        </div>
+
+        <div class="previsit-band" style="padding: 1.5rem;">
+          <div class="previsit-band__copy">
+            <h3 style="font-size: 1.15rem;">Have a plumbing service visit coming up?</h3>
+            <p style="font-size: 0.9375rem;">
+              A few details about the issue can help us prepare the appropriate tools and materials before arriving.
+            </p>
+          </div>
+          <a href="/prepare-for-service" class="btn btn--copper" style="width: 100%;">
+            Prepare for Your Visit
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import { bindAjaxForm } from '../scripts/forms.js';
+
+  bindAjaxForm('service-request-form', {
+    loadingText: 'Sending request…',
+    successMessage: 'Thank you. Your plumbing request has been received and our team will be in touch soon.',
+  });
+</script>

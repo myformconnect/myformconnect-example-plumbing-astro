@@ -1,0 +1,935 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+import FormAttribution from '../components/FormAttribution.astro';
+import plumbingToolsImg from '../assets/images/plumbing-tools.jpg';
+
+const contactMethods = ['Phone call', 'Text message', 'Email', 'No preference'];
+const ownerStatuses = ['Owner', 'Tenant', 'Property manager', 'Business owner', 'Other'];
+
+const propertyTypes = [
+  'House',
+  'Apartment / Unit',
+  'Townhouse',
+  'Commercial property',
+  'Office',
+  'Retail shop',
+  'Industrial property',
+  'Other',
+  'Not sure',
+];
+
+const affectedAreas = [
+  'Kitchen',
+  'Bathroom',
+  'Laundry',
+  'Toilet',
+  'Utility room',
+  'Garage',
+  'Outdoor area',
+  'Basement',
+  'Multiple areas',
+  'Entire property',
+  'Other',
+  'Not sure',
+];
+
+const accessDifficultyOptions = [
+  'Yes, easy access',
+  'Some access restrictions',
+  'Restricted access',
+  'Not sure',
+];
+
+const serviceOptions = [
+  'Leaking pipe',
+  'Leaking tap / faucet',
+  'Blocked sink',
+  'Blocked shower or bath',
+  'Blocked toilet',
+  'Drain blockage',
+  'Slow drainage',
+  'Toilet running or not flushing properly',
+  'Low water pressure',
+  'No water supply',
+  'Hot water problem',
+  'Water heater issue',
+  'Pipe repair or replacement',
+  'Fixture installation',
+  'Bathroom plumbing',
+  'Kitchen plumbing',
+  'Water leak investigation',
+  'Water coming into the property',
+  'Outdoor plumbing',
+  'Renovation or new installation',
+  'Commercial plumbing',
+  'Urgent plumbing issue',
+  'Other',
+  'Not sure',
+];
+
+const issueStartOptions = [
+  'Today',
+  'Within the last few days',
+  'Within the last week',
+  'More than a week ago',
+  'It has been happening for a while',
+  'Not sure',
+];
+
+const issueFrequencyOptions = [
+  'Constantly',
+  'Intermittently',
+  'Only when using a fixture',
+  'Only when water is running',
+  'Only at certain times',
+  'Happened once',
+  'Not sure',
+];
+
+const symptomOptions = [
+  'Water dripping',
+  'Visible water leak',
+  'Water pooling',
+  'Damp area',
+  'Water stains',
+  'Unusual smell',
+  'Slow drainage',
+  'Complete blockage',
+  'Gurgling sound',
+  'Unusual pipe noise',
+  'Low water pressure',
+  'No water',
+  'Hot water not working',
+  'Toilet overflowing',
+  'Water backing up',
+  'Other',
+  'Nothing unusual',
+  'Not sure',
+];
+
+const fixtureOptions = [
+  'Kitchen sink',
+  'Bathroom sink',
+  'Toilet',
+  'Shower',
+  'Bathtub',
+  'Laundry connection',
+  'Water heater',
+  'Hot water system',
+  'Water pipe',
+  'Drain pipe',
+  'Outdoor tap',
+  'Garden water line',
+  'Water meter',
+  'Multiple fixtures',
+  'Other',
+  'Not sure',
+];
+
+const equipmentAges = [
+  'Recently installed',
+  'Less than 2 years',
+  '2–5 years',
+  '5–10 years',
+  'More than 10 years',
+  'Unknown',
+  'Not applicable',
+];
+
+const previousIssueOptions = [
+  'Yes, regularly',
+  'Yes, occasionally',
+  'No, this is the first time',
+  'Not sure',
+];
+
+const yesNoNotSure = ['Yes', 'No', 'Not sure'];
+
+const waterSupplyOptions = [
+  'Yes, throughout the property',
+  'Partially',
+  'No water in the affected area',
+  'No water throughout the property',
+  'Not sure',
+  'Not applicable',
+];
+
+const leakStatusOptions = [
+  'Yes, water is actively leaking',
+  'Leak has stopped',
+  'It only leaks occasionally',
+  'Not sure',
+  'Not applicable',
+];
+
+const safetyConcernOptions = [
+  'Water near electrical equipment',
+  'Water spreading into another room',
+  'Ceiling or wall damage',
+  'Significant water pooling',
+  'Sewage or wastewater backing up',
+  'Unusual sewage smell',
+  'Possible pipe damage',
+  'No unusual concerns',
+  'Not sure',
+];
+
+const propertyImpactOptions = [
+  'Yes, actively causing damage',
+  'Yes, but contained',
+  'No, the issue is currently stable',
+  'Not sure',
+];
+
+const urgencyOptions = [
+  'Emergency — active serious leak or immediate concern',
+  'Urgent — affecting essential water or facilities',
+  'As soon as reasonably possible',
+  'Routine service',
+  'Flexible',
+  'Not sure',
+];
+
+const accessArrangementOptions = [
+  "Yes, I'll be there",
+  'Someone else will provide access',
+  'Property manager / tenant coordination needed',
+  'Access still needs to be arranged',
+];
+
+const preferredTimeOptions = ['Morning', 'Afternoon', 'Any time', 'Flexible'];
+
+const siteAccessOptions = [
+  'Parking available',
+  'Limited parking',
+  'Stairs',
+  'Restricted access',
+  'Crawl space access',
+  'Ceiling access',
+  'Outdoor access',
+  'Pets at property',
+  'Commercial access arrangements',
+  'Tenant / property manager coordination',
+  'Other',
+  'Not sure',
+];
+---
+
+<MainLayout
+  title="Prepare for Your Plumbing Visit | Northshore Plumbing"
+  description="Share details about your plumbing issue, property and access requirements before your service visit. Upload optional photos or videos to help our plumbers prepare."
+  canonicalPath="/prepare-for-service"
+>
+  <section class="previsit-hero">
+    <div class="container previsit-hero__grid">
+      <div>
+        <div class="time-badge">Takes approximately 3–4 minutes</div>
+        <h1 class="page-header__title" style="max-width: 20ch;">
+          Help us prepare for your plumbing visit.
+        </h1>
+        <p class="page-header__desc" style="margin-bottom: 1.5rem;">
+          A few details about the issue can help us arrive better prepared with the tools, materials and equipment your job may require.
+        </p>
+
+        <a href="#service-preparation-form" class="btn btn--primary">
+          Tell Us About Your Plumbing Issue
+        </a>
+
+        <div class="photo-note">
+          <strong>Photos and videos are optional, but they can be very helpful.</strong>
+          <p>
+            A quick photo of the leaking pipe, affected fixture, blocked drain or plumbing equipment can help us understand the problem before we arrive.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__image-wrap">
+        <Image
+          src={plumbingToolsImg}
+          alt="Plumbing wrenches, copper pipe cutter, fittings and thread tape ready for a service visit"
+          widths={[520, 860]}
+          sizes="(max-width: 880px) 100vw, 44vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="prep-progress" aria-label="Form progress">
+    <div class="container prep-progress__inner">
+      <span class="prep-progress__label" id="prep-progress-label">0 of 9 sections started</span>
+      <div class="prep-progress__track" aria-hidden="true">
+        <div class="prep-progress__fill" id="prep-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="prep-form-container">
+        <form
+          id="service-preparation-form"
+          action="https://myformcapture.com/f/6c45911f-aeaf-42ef-a987-9dca11849d83"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <!-- Section 1: Customer Details -->
+          <section class="prep-section" aria-labelledby="sec-customer-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 1 of 9</span>
+              <h2 id="sec-customer-heading">First, who should we contact?</h2>
+              <p>We'll use these details to confirm the visit or ask questions if anything needs clarification.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="prep-name">
+                  Full Name <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="prep-name"
+                  name="customer_name"
+                  type="text"
+                  class="form-input"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-phone">
+                  Phone Number <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="prep-phone"
+                  name="customer_phone"
+                  type="tel"
+                  class="form-input"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-email">
+                  Email Address <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="prep-email"
+                  name="customer_email"
+                  type="email"
+                  class="form-input"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-contact-pref">Preferred Contact Method</label>
+                <select id="prep-contact-pref" name="contact_preference" class="form-select">
+                  <option value="">Select preference</option>
+                  {contactMethods.map((method) => <option value={method}>{method}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">
+                    Are you the property owner or responsible for the property?
+                  </legend>
+                  <div class="choice-grid choice-grid--compact">
+                    {
+                      ownerStatuses.map((status) => (
+                        <label class="choice-item">
+                          <input type="radio" name="property_owner_status" value={status} />
+                          <span>{status}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Property Details -->
+          <section class="prep-section" aria-labelledby="sec-property-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 2 of 9</span>
+              <h2 id="sec-property-heading">Where do you need us?</h2>
+              <p>Knowing the property layout and affected room helps us plan the right equipment.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="prep-address">
+                  Service Address <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="prep-address"
+                  name="service_address"
+                  type="text"
+                  class="form-input"
+                  autocomplete="street-address"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-city">
+                  City / Suburb <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="prep-city"
+                  name="city_suburb"
+                  type="text"
+                  class="form-input"
+                  autocomplete="address-level2"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-property-type">Property Type</label>
+                <select id="prep-property-type" name="property_type" class="form-select">
+                  <option value="">Select property type</option>
+                  {propertyTypes.map((type) => <option value={type}>{type}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-access-difficulty">Is the affected area easy to access?</label>
+                <select id="prep-access-difficulty" name="access_difficulty" class="form-select">
+                  <option value="">Select an option</option>
+                  {accessDifficultyOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">Which area is affected? (Select all that apply)</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    {
+                      affectedAreas.map((area) => (
+                        <label class="choice-item">
+                          <input type="checkbox" name="affected_area" value={area} />
+                          <span>{area}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="prep-access-info">Access Information (optional)</label>
+                <input
+                  id="prep-access-info"
+                  name="access_information"
+                  type="text"
+                  class="form-input"
+                  placeholder="Tell us about parking, stairs, access, locked areas or anything else that may help."
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: What Plumbing Service Do You Need? -->
+          <section class="prep-section" aria-labelledby="sec-service-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 3 of 9</span>
+              <h2 id="sec-service-heading">What seems to be the problem?</h2>
+              <p>Select the option that best describes what you need. If you aren't sure, you can let us know.</p>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend class="choice-group__legend">Select any relevant plumbing services or issues</legend>
+              <div class="choice-grid">
+                {
+                  serviceOptions.map((option) => (
+                    <label class="choice-item">
+                      <input type="checkbox" name="service_required" value={option} />
+                      <span>{option}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div id="other-service-wrap" class="conditional-field" hidden>
+              <label class="form-label" for="other-service-input">Tell us what you need help with</label>
+              <input
+                id="other-service-input"
+                name="other_service"
+                type="text"
+                class="form-input"
+                placeholder="Briefly describe what you need help with"
+              />
+            </div>
+          </section>
+
+          <!-- Section 4: Describe the Issue -->
+          <section class="prep-section" aria-labelledby="sec-describe-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 4 of 9</span>
+              <h2 id="sec-describe-heading">Tell us a little more</h2>
+              <p>Describe what you've noticed. You don't need to know the technical cause.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label class="form-label" for="prep-issue-desc">
+                  Describe the plumbing issue <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="prep-issue-desc"
+                  name="issue_description"
+                  class="form-textarea"
+                  placeholder="Tell us what is happening, where the issue is, what you have noticed and anything that may help us understand the job."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-issue-start">When did the problem start?</label>
+                <select id="prep-issue-start" name="issue_start" class="form-select">
+                  <option value="">Select timeframe</option>
+                  {issueStartOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-issue-freq">How often does it happen?</label>
+                <select id="prep-issue-freq" name="issue_frequency" class="form-select">
+                  <option value="">Select frequency</option>
+                  {issueFrequencyOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">What have you noticed? (Select all that apply)</legend>
+                  <div class="choice-grid">
+                    {
+                      symptomOptions.map((symptom) => (
+                        <label class="choice-item">
+                          <input type="checkbox" name="observed_symptoms" value={symptom} />
+                          <span>{symptom}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+
+                <div id="other-symptoms-wrap" class="conditional-field" hidden>
+                  <label class="form-label" for="other-symptoms-input">Tell us what else you noticed</label>
+                  <input
+                    id="other-symptoms-input"
+                    name="other_symptoms"
+                    type="text"
+                    class="form-input"
+                    placeholder="Describe any other symptoms"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: Plumbing Fixtures and Equipment -->
+          <section class="prep-section" aria-labelledby="sec-fixture-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 5 of 9</span>
+              <h2 id="sec-fixture-heading">Which fixture or equipment is involved?</h2>
+              <p>If you know which fixture, pipe or equipment is affected, this can help us prepare the appropriate parts.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">Fixtures or equipment involved (Select all that apply)</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    {
+                      fixtureOptions.map((fixture) => (
+                        <label class="choice-item">
+                          <input type="checkbox" name="fixture_type" value={fixture} />
+                          <span>{fixture}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-brand-model">Do you know the brand or model? (optional)</label>
+                <input
+                  id="prep-brand-model"
+                  name="equipment_brand_model"
+                  type="text"
+                  class="form-input"
+                  placeholder="e.g. brand name printed on tap or unit"
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-equip-age">Approximately how old is the fixture or equipment?</label>
+                <select id="prep-equip-age" name="equipment_age" class="form-select">
+                  <option value="">Select approximate age</option>
+                  {equipmentAges.map((age) => <option value={age}>{age}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-prev-issue">Has this problem happened before?</label>
+                <select id="prep-prev-issue" name="previous_issue" class="form-select">
+                  <option value="">Select an option</option>
+                  {previousIssueOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-pipe-connect">Do you know where the affected pipe or fixture connects?</label>
+                <select id="prep-pipe-connect" name="knows_pipe_connection" class="form-select">
+                  <option value="">Select an option</option>
+                  {yesNoNotSure.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">Has anyone previously attempted to repair it?</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    {
+                      yesNoNotSure.map((opt) => (
+                        <label class="choice-item">
+                          <input type="radio" name="previous_repair_attempted" value={opt} />
+                          <span>{opt}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+
+                <div id="previous-repair-wrap" class="conditional-field" hidden>
+                  <label class="form-label" for="previous-repair-input">What was done previously? (optional)</label>
+                  <input
+                    id="previous-repair-input"
+                    name="previous_repair"
+                    type="text"
+                    class="form-input"
+                    placeholder="Briefly describe any earlier repair or adjustment"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 6: Water and Safety Information -->
+          <section class="prep-section" aria-labelledby="sec-safety-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 6 of 9</span>
+              <h2 id="sec-safety-heading">Anything we should know before arriving?</h2>
+              <p>These details help us understand the situation and plan the visit appropriately.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label class="form-label" for="prep-water-supply">Is the water supply currently working?</label>
+                <select id="prep-water-supply" name="water_supply_status" class="form-select">
+                  <option value="">Select status</option>
+                  {waterSupplyOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: 1.35rem; margin-top: 1.25rem;">
+              <fieldset class="choice-group">
+                <legend class="choice-group__legend">Is the leak currently active?</legend>
+                <div class="choice-grid choice-grid--compact">
+                  {
+                    leakStatusOptions.map((opt) => (
+                      <label class="choice-item">
+                        <input type="radio" name="leak_status" value={opt} />
+                        <span>{opt}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend class="choice-group__legend">Have you noticed any of these? (Select all that apply)</legend>
+                <div class="choice-grid">
+                  {
+                    safetyConcernOptions.map((opt) => (
+                      <label class="choice-item">
+                        <input type="checkbox" name="safety_concerns" value={opt} />
+                        <span>{opt}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend class="choice-group__legend">Is the water leak affecting the property right now?</legend>
+                <div class="choice-grid choice-grid--compact">
+                  {
+                    propertyImpactOptions.map((opt) => (
+                      <label class="choice-item">
+                        <input type="radio" name="property_impact" value={opt} />
+                        <span>{opt}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend class="choice-group__legend">How urgent is the service?</legend>
+                <div class="choice-grid">
+                  {
+                    urgencyOptions.map((opt) => (
+                      <label class="choice-item">
+                        <input type="radio" name="service_urgency" value={opt} />
+                        <span>{opt}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+            </div>
+
+            <div id="active-leak-safety-notice" class="safety-notice" hidden role="note">
+              <strong>Important safety note for active leaks</strong>
+              <p style="margin: 0;">
+                If water is causing immediate damage, keep away from electrical equipment in affected areas. If you can safely access the appropriate water shut-off, follow your property's emergency shut-off procedure. If there is an immediate danger, contact emergency services.
+              </p>
+            </div>
+          </section>
+
+          <!-- Section 7: Access and Scheduling -->
+          <section class="prep-section" aria-labelledby="sec-access-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 7 of 9</span>
+              <h2 id="sec-access-heading">Help us plan the visit</h2>
+              <p>Let us know when works best and any access details for arriving at the property.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">Will someone be available to provide access?</legend>
+                  <div class="choice-grid">
+                    {
+                      accessArrangementOptions.map((opt) => (
+                        <label class="choice-item">
+                          <input type="radio" name="access_arrangements" value={opt} />
+                          <span>{opt}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-date">Preferred service date (optional)</label>
+                <input id="prep-date" name="preferred_date" type="date" class="form-input" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="prep-time">Preferred time</label>
+                <select id="prep-time" name="preferred_time" class="form-select">
+                  <option value="">Select preferred time</option>
+                  {preferredTimeOptions.map((opt) => <option value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <fieldset class="choice-group">
+                  <legend class="choice-group__legend">Are there any access considerations? (Select all that apply)</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    {
+                      siteAccessOptions.map((opt) => (
+                        <label class="choice-item">
+                          <input type="checkbox" name="site_access_conditions" value={opt} />
+                          <span>{opt}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="prep-extra-access">Additional Access Information (optional)</label>
+                <textarea
+                  id="prep-extra-access"
+                  name="additional_access_information"
+                  class="form-textarea"
+                  style="min-height: 88px;"
+                  placeholder="Anything that may help us access the affected area or plan the visit?"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 8: Photos and Videos -->
+          <section class="prep-section" aria-labelledby="sec-media-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 8 of 9</span>
+              <h2 id="sec-media-heading">Photos can help us prepare</h2>
+              <p>
+                If possible, upload a few photos of the affected area, fixture, pipe, drain or equipment. Photos and videos are optional, but they can help us understand the issue and prepare the right tools, materials and equipment before visiting.
+              </p>
+            </div>
+
+            <div class="upload-block">
+              <!-- Photo Upload -->
+              <div>
+                <label class="form-label" for="photos-input" style="display: block; margin-bottom: 0.35rem;">
+                  Upload photos
+                </label>
+                <p class="form-hint" style="margin-bottom: 0.75rem;">
+                  Show the affected pipe, fixture, drain, water heater, leak or surrounding area.
+                </p>
+
+                <div class="upload-zone" id="photos-drop-zone">
+                  <div class="upload-zone__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <p class="upload-zone__title">Drag and drop photos here, or browse from your device</p>
+                  <p class="upload-zone__helper">Up to 5 photos can be attached</p>
+                  <button type="button" class="btn btn--secondary" id="photos-browse-btn">
+                    Browse Photos
+                  </button>
+                  <input
+                    id="photos-input"
+                    name="photos"
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    multiple
+                    class="sr-only"
+                  />
+                  <p class="upload-zone__meta">Accepted formats: JPG, JPEG, PNG, WebP · Up to 100 MB per file</p>
+                  <div id="photos-error" class="upload-error" hidden role="alert"></div>
+                  <ul id="photos-file-list" class="upload-file-list" aria-live="polite"></ul>
+                </div>
+              </div>
+
+              <!-- Video Upload -->
+              <div>
+                <label class="form-label" for="video-input" style="display: block; margin-bottom: 0.35rem;">
+                  Upload a short video (optional)
+                </label>
+                <p class="form-hint" style="margin-bottom: 0.75rem;">
+                  A short clip can help show a leak, unusual sound, drainage issue or when the problem occurs.
+                </p>
+
+                <div class="upload-zone" id="video-drop-zone">
+                  <div class="upload-zone__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="23 7 16 12 23 17 23 7" />
+                      <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                    </svg>
+                  </div>
+                  <p class="upload-zone__title">Drag and drop a short video here, or browse files</p>
+                  <p class="upload-zone__helper">Up to 1 video file (not played automatically)</p>
+                  <button type="button" class="btn btn--secondary" id="video-browse-btn">
+                    Browse Video
+                  </button>
+                  <input
+                    id="video-input"
+                    name="video"
+                    type="file"
+                    accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"
+                    class="sr-only"
+                  />
+                  <p class="upload-zone__meta">Accepted formats: MP4, MOV, WebM · Up to 100 MB max</p>
+                  <div id="video-error" class="upload-error" hidden role="alert"></div>
+                  <ul id="video-file-list" class="upload-file-list" aria-live="polite"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 9: Additional Information -->
+          <section class="prep-section" aria-labelledby="sec-notes-heading">
+            <div class="prep-section__header">
+              <span class="prep-section__step">Section 9 of 9</span>
+              <h2 id="sec-notes-heading">Anything else we should know?</h2>
+              <p>Not sure? No problem. Tell us what you've noticed, and we'll take it from there.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="prep-notes">Additional Notes (optional)</label>
+              <textarea
+                id="prep-notes"
+                name="additional_notes"
+                class="form-textarea"
+                placeholder="Share any other details that may help us understand the issue or prepare for your visit."
+              ></textarea>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+              <label class="choice-item">
+                <input type="checkbox" name="customer_confirmation" value="confirmed" required />
+                <span>
+                  I've provided the information I currently know. Some details may be unknown, and that's okay.
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <div class="prep-submit-panel">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+              <div>
+                <p style="margin: 0 0 0.25rem; font-weight: 600; color: #202829;">
+                  Ready to send your visit details?
+                </p>
+                <p class="form-hint">
+                  We'll review your observations and attachments so our plumber arrives prepared.
+                </p>
+              </div>
+              <button type="submit" id="prep-submit-btn" class="btn btn--primary">
+                Send Plumbing Details
+              </button>
+            </div>
+
+            <div id="prep-form-status" class="form-status" hidden aria-live="polite"></div>
+            <FormAttribution />
+          </div>
+        </form>
+
+        <div id="prep-success-panel" class="prep-success-panel" hidden aria-live="polite">
+          <span class="eyebrow">Submission Received</span>
+          <h2>Thanks for sharing the details.</h2>
+          <p style="color: #202829; font-size: 1.0625rem; max-width: 58ch;">
+            We've received your plumbing information. It will help us understand the issue and prepare for your visit.
+          </p>
+          <p id="prep-success-attachments" style="color: #165B45; font-weight: 500;" hidden></p>
+          <div class="btn-group" style="margin-top: 1.5rem;">
+            <a href="/" class="btn btn--primary">Back to Home</a>
+            <button type="button" id="prep-submit-another" class="btn btn--secondary">
+              Submit Another Request
+            </button>
+          </div>
+          <FormAttribution />
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import '../scripts/prepare-form.js';
+</script>

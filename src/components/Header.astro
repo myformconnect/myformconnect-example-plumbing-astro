@@ -1,0 +1,146 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<div class="utility-bar">
+  <div class="container utility-bar__inner">
+    <p class="utility-bar__note">Residential &amp; commercial plumbing — practical solutions, clean workmanship.</p>
+    <a class="utility-bar__link" href="/prepare-for-service">
+      Prepare for Your Visit <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand" aria-label="Northshore Plumbing home">
+      <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#123C43" />
+        <path
+          d="M16 6.5C16 6.5 9.5 13.7 9.5 18.5C9.5 22.09 12.41 25 16 25C19.59 25 22.5 22.09 22.5 18.5C22.5 13.7 16 6.5 16 6.5Z"
+          fill="#F6F4EF"
+        />
+        <path
+          d="M13.5 19.2C13.5 20.8 14.7 22 16.3 22"
+          stroke="#C47A4A"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Northshore Plumbing</span>
+        <span class="brand__sub">Good plumbing. No unnecessary hassle.</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul class="site-nav__list">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="site-nav__link"
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/contact#service-request" class="btn btn--primary">Request Service</a>
+    </nav>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Open navigation menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="mobile-drawer__link"
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/prepare-for-service"
+            class="mobile-drawer__link"
+            aria-current={isCurrent('/prepare-for-service') ? 'page' : undefined}
+          >
+            Prepare for Your Visit
+          </a>
+        </li>
+      </ul>
+      <a href="/contact#service-request" class="btn btn--primary" style="width: 100%;">
+        Request Service
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggle || !drawer) return;
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      drawer.hidden = !open;
+      drawer.classList.toggle('is-open', open);
+    }
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

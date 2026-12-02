@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+
+import bathroomSuiteImg from '../assets/images/bathroom-suite.jpg';
+import kitchenSinkImg from '../assets/images/kitchen-sink.jpg';
+import commercialPipingImg from '../assets/images/commercial-piping.jpg';
+import copperValveImg from '../assets/images/copper-valve.jpg';
+import sinkDrainImg from '../assets/images/sink-drain.jpg';
+import introInspectionImg from '../assets/images/intro-inspection.jpg';
+
+const projects = [
+  {
+    title: 'Bathroom Renovation Plumbing',
+    category: 'Residential Renovation',
+    description:
+      'New plumbing connections and fixture installation for a bathroom renovation, including concealed pipe routing, waste alignment and basin tap fit-off.',
+    image: bathroomSuiteImg,
+    alt: 'Finished modern bathroom renovation with basin, mirror and bathtub',
+  },
+  {
+    title: 'Kitchen Sink Replacement',
+    category: 'Kitchen Plumbing',
+    description:
+      'Sink and tap replacement with plumbing adjustments beneath the bench, updated isolation valves and watertight trap seals.',
+    image: kitchenSinkImg,
+    alt: 'Modern kitchen with stainless steel sink and tap installation',
+  },
+  {
+    title: 'Hot Water System Upgrade',
+    category: 'Hot Water Systems',
+    description:
+      'Replacement and plumbing connections for a residential hot water system with tidy copper supply pipework and shut-off valves.',
+    image: commercialPipingImg,
+    alt: 'Copper hot water manifold pipes, brass ball valves and pressure gauges',
+  },
+  {
+    title: 'Pipe Leak Repair',
+    category: 'Pipework & Valves',
+    description:
+      'Repairing an accessible leaking pipe and associated plumbing connections with clean compression fittings and pressure testing.',
+    image: copperValveImg,
+    alt: 'Repaired copper pipe section and brass stopcock isolation valve',
+  },
+  {
+    title: 'Drainage Improvement',
+    category: 'Drainage Systems',
+    description:
+      'Drainage work to improve the flow of wastewater, clearing internal build-up and verifying smooth trap and waste operation.',
+    image: sinkDrainImg,
+    alt: 'Clear water draining cleanly through a stainless sink basket strainer',
+  },
+  {
+    title: 'Commercial Plumbing',
+    category: 'Commercial Maintenance',
+    description:
+      'Plumbing improvements and maintenance for a commercial property, including pressure checks, isolation valve servicing and supply line upkeep.',
+    image: introInspectionImg,
+    alt: 'Plumber inspecting commercial copper piping, shut-off valve and pressure gauge',
+  },
+];
+---
+
+<MainLayout
+  title="Illustrative Plumbing Projects | Northshore Plumbing"
+  description="View illustrative residential and commercial plumbing project examples from Northshore Plumbing, including bathroom renovations, kitchen sinks, hot water upgrades and pipe repairs."
+  canonicalPath="/projects"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">Illustrative Portfolio</span>
+      <h1 class="page-header__title">Clean workmanship across repairs, upgrades and installations.</h1>
+      <p class="page-header__desc">
+        The examples below are illustrative demonstration projects showing the types of residential and commercial plumbing work Northshore Plumbing supports.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-grid projects-grid--two">
+        {
+          projects.map((project, index) => (
+            <article class="project-item">
+              <div class="project-item__media">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  widths={[520, 860]}
+                  sizes="(max-width: 600px) 100vw, 48vw"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                />
+              </div>
+              <span class="project-item__category">{project.category}</span>
+              <h2 style="font-size: 1.35rem; margin-bottom: 0.45rem;">{project.title}</h2>
+              <p>{project.description}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="previsit-band" style="margin-top: 3.5rem;">
+        <div class="previsit-band__copy">
+          <h2>Planning a repair or fixture upgrade?</h2>
+          <p>
+            Get in touch to arrange a service visit, or share details and photos of your plumbing setup ahead of time.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a href="/contact#service-request" class="btn btn--primary">Request Service</a>
+          <a href="/prepare-for-service" class="btn btn--secondary">Prepare for Your Visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
