@@ -274,6 +274,7 @@ const siteAccessOptions = [
           action="https://myformcapture.com/f/6c45911f-aeaf-42ef-a987-9dca11849d83"
           method="POST"
           enctype="multipart/form-data"
+          novalidate
         >
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -820,7 +821,7 @@ const siteAccessOptions = [
                     multiple
                     class="sr-only"
                   />
-                  <p class="upload-zone__meta">Accepted formats: JPG, JPEG, PNG, WebP · Up to 100 MB per file</p>
+                  <p class="upload-zone__meta">Accepted formats: JPG, JPEG, PNG, WebP (up to 5 photos)</p>
                   <div id="photos-error" class="upload-error" hidden role="alert"></div>
                   <ul id="photos-file-list" class="upload-file-list" aria-live="polite"></ul>
                 </div>
@@ -854,7 +855,7 @@ const siteAccessOptions = [
                     accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"
                     class="sr-only"
                   />
-                  <p class="upload-zone__meta">Accepted formats: MP4, MOV, WebM · Up to 100 MB max</p>
+                  <p class="upload-zone__meta">Accepted formats: MP4, MOV, WebM (optional, up to 1 video)</p>
                   <div id="video-error" class="upload-error" hidden role="alert"></div>
                   <ul id="video-file-list" class="upload-file-list" aria-live="polite"></ul>
                 </div>
@@ -880,7 +881,7 @@ const siteAccessOptions = [
               ></textarea>
             </div>
 
-            <div style="margin-top: 1.25rem;">
+            <div class="form-field" style="margin-top: 1.25rem;">
               <label class="choice-item">
                 <input type="checkbox" name="customer_confirmation" value="confirmed" required />
                 <span>

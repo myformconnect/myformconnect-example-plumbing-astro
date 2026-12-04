@@ -1058,6 +1058,28 @@ p {
   resize: vertical;
 }
 
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid,
+.choice-item.is-invalid {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.form-input.is-invalid:focus,
+.form-select.is-invalid:focus,
+.form-textarea.is-invalid:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px rgba(159, 45, 32, 0.14);
+}
+
+.field-error {
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
 .form-status {
   margin-top: 1rem;
   padding: 1rem 1.15rem;

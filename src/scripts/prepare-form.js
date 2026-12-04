@@ -1,13 +1,15 @@
+import { attachFieldValidation } from './validation.js';
+
 /**
  * Client-side progressive enhancement for /prepare-for-service:
  * - Conditional follow-up fields & active-leak safety notice
  * - Progress indicator across sections
  * - Photo (up to 5) & video (up to 1) drag-and-drop, preview, validation, and removal
- * - AJAX FormData submission (no manual Content-Type header)
+ * - Inline field validation and AJAX FormData submission (no manual Content-Type header)
  */
 const MAX_PHOTOS = 5;
 const MAX_VIDEO = 1;
-const MAX_FILE_BYTES = 100 * 1024 * 1024; // 100 MB per-file MyFormCapture limit
+const MAX_FILE_BYTES = 100 * 1024 * 1024; // Safety guard matching backend upload limit
 
 const ALLOWED_IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -28,6 +30,8 @@ function formatFileSize(bytes) {
 function initPreparationForm() {
   const form = document.getElementById('service-preparation-form');
   if (!(form instanceof HTMLFormElement)) return;
+
+  const validator = attachFieldValidation(form);
 
   const successPanel = document.getElementById('prep-success-panel');
   const successAttachmentsEl = document.getElementById('prep-success-attachments');
@@ -353,8 +357,8 @@ function initPreparationForm() {
     event.preventDefault();
     if (isSubmitting) return;
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    if (validator && !validator.validate()) {
+      showFormError('Please check the highlighted fields above and enter valid details.');
       return;
     }
 
@@ -398,6 +402,7 @@ function initPreparationForm() {
 
       if (response.ok) {
         form.reset();
+        validator?.clear();
         selectedPhotos = [];
         selectedVideo = null;
         renderPhotos();

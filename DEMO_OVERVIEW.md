@@ -81,7 +81,7 @@ Designed as a friendly, 3–4 minute customer assessment (rather than an interna
 5. **Fixtures & equipment:** Affected fixture/pipe, optional brand/model, approximate age, prior history, and conditional details on any previous repair attempts
 6. **Water & safety status:** Whether water supply is working, whether a leak is active, potential safety hazards (such as water near electrical equipment or spreading damage), and urgency level
 7. **Access & scheduling:** Who will provide site access, preferred date/time window, and property conditions (pets, stairs, crawl space, ceiling access, etc.)
-8. **Optional photos & video:** Up to **5 photos** (JPG, JPEG, PNG, WebP) and **1 short video** (MP4, MOV, WebM), up to **100 MB per file**
+8. **Optional photos & video:** Up to **5 photos** (JPG, JPEG, PNG, WebP) and **1 short video** (MP4, MOV, WebM)
 9. **Additional notes & reassurance:** Final notes and confirmation that unknown technical details are completely fine
 
 #### How It Works

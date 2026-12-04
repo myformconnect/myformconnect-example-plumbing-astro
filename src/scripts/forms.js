@@ -1,3 +1,5 @@
+import { attachFieldValidation } from './validation.js';
+
 /**
  * Attach AJAX FormData submission handling to standard contact and service forms.
  * Leaves multipart Content-Type unset so the browser sets the boundary automatically.
@@ -15,6 +17,7 @@ export function bindAjaxForm(
   const form = document.getElementById(formId);
   if (!(form instanceof HTMLFormElement)) return;
 
+  const validator = attachFieldValidation(form);
   const submitBtn = form.querySelector('button[type="submit"]');
   const statusEl = form.querySelector('[data-form-status]');
   const defaultBtnText = submitBtn ? submitBtn.textContent : '';
@@ -38,8 +41,8 @@ export function bindAjaxForm(
     event.preventDefault();
     if (isSubmitting) return;
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    if (validator && !validator.validate()) {
+      showStatus('error', 'Please check the highlighted fields above and enter valid details.');
       return;
     }
 
@@ -65,6 +68,7 @@ export function bindAjaxForm(
 
       if (response.ok) {
         form.reset();
+        validator?.clear();
         showStatus('success', successMessage);
       } else {
         let serverMessage = 'We could not send your request right now. Please check your details and try again.';
