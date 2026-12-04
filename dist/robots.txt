@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://northshoreplumbing.example/sitemap-index.xml
+Sitemap: https://northshoreplumbing.vercel.app/sitemap-index.xml
