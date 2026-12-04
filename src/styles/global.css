@@ -1325,6 +1325,14 @@ p {
   gap: 0.35rem 0.6rem;
 }
 
+.mfc-booking-popup .mfc-booking-calendar-tz,
+.mfc-booking-popup .mfc-booking-times-tz,
+.mfc-booking-popup .mfc-booking-tz,
+.mfc-booking-popup [data-booking-timezone-picker],
+.mfc-booking-popup [data-booking-timezone-mount] {
+  display: none !important;
+}
+
 .mfc-booking-popup .mfc-booking-calendar-weekdays {
   margin-bottom: 0.25rem;
 }
